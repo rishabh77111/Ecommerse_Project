@@ -8,7 +8,8 @@ import { comparePassword, hashPassword } from "../utils/bcrypt.utils";
 export const register=async (req:Request,res:Response,next:NextFunction)=>{
     try {
         const {full_name,email,password}=req.body;
-
+        console.log(req.file);
+        const filePath=req.file?.path ?? null;
         
         if(!full_name){
             const error=new AppError("full name is required",400);
@@ -42,6 +43,7 @@ export const register=async (req:Request,res:Response,next:NextFunction)=>{
                 _id:user._id,
                 email:user.email,
                 full_name:user.full_name,
+                profile_image:filePath,
                 role:user.role,
             },
             status:"success",
