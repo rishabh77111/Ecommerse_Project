@@ -2,10 +2,20 @@ import express from 'express';
 import { connectDB } from './config/db.config';
 import { errorHandler } from './middlewares/errorHandler.middleware';
 import AppError from './utils/customError.util';
+import authRoutes from './routes/auth.routes'
 const app=express();
 
 const DB_URI="mongodb://localhost:27017/Ecommerse_Project";
 connectDB(DB_URI);
+
+
+//! using middleware
+app.use(express.json());
+
+
+//!using routes
+app.use("/api/v1/auth",authRoutes);
+
 
 //! health routes
 

@@ -1,0 +1,59 @@
+import { NextFunction, Request, Response } from "express";
+import AppError from "../utils/customError.util";
+import User from "../models/user.model";
+import bcrypt from 'bcrypt'
+import { hashPassword } from "../utils/bcrypt.utils";
+
+//! register 
+export const register=async (req:Request,res:Response,next:NextFunction)=>{
+    try {
+        const {full_name,email,password}=req.body;
+
+        
+        if(!full_name){
+            const error=new AppError("full name is required",400);
+            throw error;
+        }
+
+         if(!email){
+            const error=new AppError("email is required",400);
+            throw error;
+        }
+
+         if(!password){
+            const error=new AppError("password is required",400);
+            throw error;
+        }
+
+        //* instance of user
+        const user=new User({full_name,email,password});
+
+        //*hash password 
+        const hash=await hashPassword(password);
+        user.password=hash;
+
+        //* upload profile image
+        //*save user
+        await user.save();
+        res.status(201).json({
+            message:"Account created",
+            data:user,
+            status:"success",
+            success:true,
+        });
+
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+
+
+
+
+
+
+
+
+//!login
