@@ -2,7 +2,7 @@ import { NextFunction, Request, Response } from "express";
 import AppError from "../utils/customError.util";
 import User from "../models/user.model";
 import bcrypt from 'bcrypt'
-import { hashPassword } from "../utils/bcrypt.utils";
+import { comparePassword, hashPassword } from "../utils/bcrypt.utils";
 
 //! register 
 export const register=async (req:Request,res:Response,next:NextFunction)=>{
@@ -35,9 +35,15 @@ export const register=async (req:Request,res:Response,next:NextFunction)=>{
         //* upload profile image
         //*save user
         await user.save();
+
         res.status(201).json({
             message:"Account created",
-            data:user,
+            data:{
+                _id:user._id,
+                email:user.email,
+                full_name:user.full_name,
+                role:user.role,
+            },
             status:"success",
             success:true,
         });
@@ -48,12 +54,46 @@ export const register=async (req:Request,res:Response,next:NextFunction)=>{
 };
 
 
-
-
-
-
-
-
-
-
 //!login
+
+export const login=async (req:Request,res:Response,next:NextFunction)=>{
+    try {
+        const {email,password}=req.body;
+    if(!email){
+        const error=new AppError("Email is required",400);
+        throw error;
+    }
+     if(!password){
+        const error=new AppError("password is required",400);
+        throw error;
+    }
+
+    //*find user by email
+    const user=await User.findOne({email}).select("+password");
+
+    if(!user){
+        const error=new AppError("Invalid Credentials",400);
+        throw error;
+    }
+    const passwordMatched=await comparePassword(password,user.password);
+    if(!passwordMatched){
+        const error=new AppError("Invalid Credentials",400);
+        throw error;
+    }
+
+      res.status(201).json({
+            message:"Account login",
+            data:{
+                _id:user._id,
+                email:user.email,
+                full_name:user.full_name,
+                role:user.role,
+            },
+            status:"success",
+            success:true,
+        });
+    } catch (error) {
+        next(error);
+    }
+
+};

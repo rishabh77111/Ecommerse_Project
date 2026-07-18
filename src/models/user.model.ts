@@ -4,6 +4,7 @@ import mongoose from "mongoose";
 export interface IUser extends mongoose.Document{
     full_name:string,
     email:string,
+    role:'USER'|'ADMIN';
     password:string,
     profile_image?:string,
 
@@ -24,16 +25,17 @@ const userSchema=new mongoose.Schema({
         trim:true,
     },
 
-    // role:{
-    //      type: String,
-    //      enum: ["user", "admin"],   
-    //      default: "user",
+    role:{
+         type: String,
+         enum: ["user", "admin"],   
+         default: "user",
 
-    // },
+    },
 
     password:{
         type:String,
         required:[true,"password is required"],
+        select:false,
     },
 
     profile_image:{
