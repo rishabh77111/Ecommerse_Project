@@ -1,6 +1,7 @@
 import express from 'express';
 import { connectDB } from './config/db.config';
 import { errorHandler } from './middlewares/errorHandler.middleware';
+import AppError from './utils/customError.util';
 const app=express();
 
 const DB_URI="mongodb://localhost:27017/Ecommerse_Project";
@@ -20,9 +21,12 @@ app.get("/", (req, res) => {
 
 app.use((req,res,next)=>{
     const message=`can not ${req.method} on ${req.path}`;
-    const error:any=new Error(message);
-    error.status='fail';
-    error.statusCode=404;
+    // const error:any=new Error(message);
+    // error.status='fail';
+    // error.statusCode=404;
+    // next(error);
+
+    const error=new AppError(message,404);
     next(error);
 
 });
