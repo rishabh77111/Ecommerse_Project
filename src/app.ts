@@ -1,5 +1,6 @@
 import express from 'express';
 import { connectDB } from './config/db.config';
+import { errorHandler } from './middlewares/errorHandler.middleware';
 const app=express();
 
 const DB_URI="mongodb://localhost:27017/Ecommerse_Project";
@@ -14,4 +15,19 @@ app.get("/", (req, res) => {
         success: true,
     });
 });
+
+//! path not found and checking errorHandler middleware working fine or not so i write another middleware
+
+app.use((req,res,next)=>{
+    const message=`can not ${req.method} on ${req.path}`;
+    const error:any=new Error(message);
+    error.status='fail';
+    error.statusCode=404;
+    next(error);
+
+});
+
+app.use(errorHandler);
+
+
 export default app;
