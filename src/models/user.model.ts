@@ -38,6 +38,7 @@ const userSchema=new mongoose.Schema({
         select:false,
     },
 
+    //profile_image:'uploads/1.jpg'
     profile_image:{
         type:String,
         default:null,
