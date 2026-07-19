@@ -144,5 +144,5 @@ vite.config.ts.timestamp-*
 
 #set by me
 node_modules
-
+.env
 

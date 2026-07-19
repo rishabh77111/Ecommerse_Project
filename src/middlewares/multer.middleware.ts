@@ -6,7 +6,7 @@ import { Request } from 'express';
 export const uploader=()=>{
     
     const folder="uploads/";
-    const fileSize=5*1024*1024*1024; //5mb in bytes
+    const fileSize=5*1024*1024; //5mb in bytes
     const allowed_extensions=[".png",".jpg",".webp",".jpeg",".svg","pdf"];
     const allowed_mimetypes=['image/png',"image/jpeg","image/webp","image/jpg","image/svg+xml","doc/pdf"]
     if(!fs.existsSync(folder)){

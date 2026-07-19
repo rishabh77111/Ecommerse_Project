@@ -1,11 +1,15 @@
+import dotenv from 'dotenv'
+dotenv.config();
 import express from 'express';
 import { connectDB } from './config/db.config';
 import { errorHandler } from './middlewares/errorHandler.middleware';
 import AppError from './utils/customError.util';
 import authRoutes from './routes/auth.routes'
+
+
 const app=express();
 
-const DB_URI="mongodb://localhost:27017/Ecommerse_Project";
+const DB_URI=process.env.DB_URI!!;
 connectDB(DB_URI);
 
 
