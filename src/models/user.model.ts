@@ -1,10 +1,11 @@
 //! Schema
 import mongoose from "mongoose";
+import { Role } from "../@types/enum.types";
 
 export interface IUser extends mongoose.Document{
     full_name:string,
     email:string,
-    role:'USER'|'ADMIN';
+    role:Role;
     password:string,
     profile_image?:{
         path:string,
@@ -30,7 +31,7 @@ const userSchema=new mongoose.Schema({
 
     role:{
          type: String,
-         enum: ["user", "admin"],   
+         enum: Object.values(Role), //here mongoose want array  
          default: "user",
 
     },

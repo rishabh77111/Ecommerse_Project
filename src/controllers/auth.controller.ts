@@ -4,6 +4,7 @@ import User from "../models/user.model";
 //import bcrypt from 'bcrypt'
 import { comparePassword, hashPassword } from "../utils/bcrypt.utils";
 import { upload } from "../utils/cloudinary.utils";
+import { genrateWebToken } from "../utils/jwt.utils";
 
 //! register 
 export const register=async (req:Request,res:Response,next:NextFunction)=>{
@@ -69,7 +70,8 @@ export const register=async (req:Request,res:Response,next:NextFunction)=>{
 
 export const login=async (req:Request,res:Response,next:NextFunction)=>{
     try {
-        const {email,password}=req.body;
+
+    const {email,password}=req.body;
     if(!email){
         const error=new AppError("Email is required",400);
         throw error;
@@ -92,6 +94,15 @@ export const login=async (req:Request,res:Response,next:NextFunction)=>{
         throw error;
     }
 
+
+     //* genrate jwt token
+        const access_token=genrateWebToken({
+            _id:user._id,
+            email:user.email,
+            role:user.role,
+        });
+
+
       res.status(201).json({
             message:"Account login",
             data:{
@@ -100,6 +111,7 @@ export const login=async (req:Request,res:Response,next:NextFunction)=>{
                 full_name:user.full_name,
                 role:user.role,
             },
+            access_token,
             status:"success",
             success:true,
         });
