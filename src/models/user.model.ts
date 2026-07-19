@@ -6,7 +6,10 @@ export interface IUser extends mongoose.Document{
     email:string,
     role:'USER'|'ADMIN';
     password:string,
-    profile_image?:string,
+    profile_image?:{
+        path:string,
+        public_id:string,
+    },
 
 }
 const userSchema=new mongoose.Schema({
@@ -39,8 +42,18 @@ const userSchema=new mongoose.Schema({
     },
 
     //profile_image:'uploads/1.jpg'
+    //profile_imagge:'{path:'uploads/1.jpg'.public-id:'jdhcj'}
     profile_image:{
-        type:String,
+        type:{
+            path:{
+                type:String,
+                required:[true,"image path is required"],
+            },
+            public_id:{
+                type:String,
+                required:[true,"public id is required"],
+            }
+        },
         default:null,
     }
 },{timestamps:true});

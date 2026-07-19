@@ -1,14 +1,15 @@
 import { NextFunction, Request, Response } from "express";
 import AppError from "../utils/customError.util";
 import User from "../models/user.model";
-import bcrypt from 'bcrypt'
+//import bcrypt from 'bcrypt'
 import { comparePassword, hashPassword } from "../utils/bcrypt.utils";
+import { upload } from "../utils/cloudinary.utils";
 
 //! register 
 export const register=async (req:Request,res:Response,next:NextFunction)=>{
     try {
         const {full_name,email,password}=req.body;
-        console.log(req.file);
+        const file=req.file;
         const filePath=req.file?.path ?? null;
         
         if(!full_name){
@@ -33,7 +34,15 @@ export const register=async (req:Request,res:Response,next:NextFunction)=>{
         const hash=await hashPassword(password);
         user.password=hash;
 
-        //* upload profile image
+        //* upload profile image to cloudinary
+        if(file){
+            const {path,public_id}=await upload(file,"/profile_images");
+            user.profile_image={
+                path:path,
+                public_id:public_id,
+            }
+        }
+
         //*save user
         await user.save();
 
