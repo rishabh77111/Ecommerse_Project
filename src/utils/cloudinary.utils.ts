@@ -30,3 +30,7 @@ export const upload=async (file:Express.Multer.File,dir="/")=>{
         throw new Error("something went wrong");
     }
 }
+
+export const deleteFromCloudinary=async (public_id:string)=>{
+  return await cloudinary.uploader.destroy(public_id);
+};

@@ -3,7 +3,8 @@ import express from 'express';
 import { connectDB } from './config/db.config';
 import { errorHandler } from './middlewares/errorHandler.middleware';
 import AppError from './utils/customError.util';
-import authRoutes from './routes/auth.routes'
+import authRoutes from './routes/auth.routes';
+import brandRoutes from './routes/brand.routes';
 
 
 const app=express();
@@ -18,6 +19,7 @@ app.use(express.json());
 
 //!using routes
 app.use("/api/v1/auth",authRoutes);
+app.use("/api/v1/brands",brandRoutes);
 
 
 
