@@ -5,16 +5,18 @@ import { errorHandler } from './middlewares/errorHandler.middleware';
 import AppError from './utils/customError.util';
 import authRoutes from './routes/auth.routes';
 import brandRoutes from './routes/brand.routes';
-
+import cookieParser from "cookie-parser";
+import ENV_CONFIG from '../src/config/env.config.js'; 
 
 const app=express();
 
-const DB_URI=process.env.DB_URI!!;
+const DB_URI=ENV_CONFIG.DB_URI!!;
 connectDB(DB_URI);
 
 
 //! using middleware
 app.use(express.json());
+app.use(cookieParser());
 
 
 //!using routes

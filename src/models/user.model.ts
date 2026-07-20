@@ -32,7 +32,7 @@ const userSchema=new mongoose.Schema({
     role:{
          type: String,
          enum: Object.values(Role), //here mongoose want array  
-         default: "user",
+         default:Role.USER,
 
     },
 

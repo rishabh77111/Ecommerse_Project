@@ -8,6 +8,7 @@ export const create=async (req:Request,res:Response,next:NextFunction)=>{
     try {
         const {name,description}=req.body;
         const file=req.file;
+        
         if(!name){
             const error=new AppError("Brand name is required",400);
             throw error;
@@ -44,6 +45,7 @@ export const create=async (req:Request,res:Response,next:NextFunction)=>{
 export const getAll=async (req:Request,res:Response,next:NextFunction)=>{
     try {
         const brands= await Brand.find({});
+        
         res.status(200).json({
         message:"data fetched successfully",
         data:brands,

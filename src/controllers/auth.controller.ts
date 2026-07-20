@@ -4,7 +4,8 @@ import User from "../models/user.model";
 //import bcrypt from 'bcrypt'
 import { comparePassword, hashPassword } from "../utils/bcrypt.utils";
 import { upload } from "../utils/cloudinary.utils";
-import { genrateWebToken } from "../utils/jwt.utils";
+import { generateWebToken } from "../utils/jwt.utils";
+import ENV_CONFIG from '../config/env.config'; 
 
 //! register 
 export const register=async (req:Request,res:Response,next:NextFunction)=>{
@@ -96,13 +97,19 @@ export const login=async (req:Request,res:Response,next:NextFunction)=>{
 
 
      //* genrate jwt token
-        const access_token=genrateWebToken({
+        const access_token=generateWebToken({
             _id:user._id,
             email:user.email,
             role:user.role,
         });
 
-
+              //* set cookie
+        res.cookie("access_token", access_token, {
+            httpOnly: true,
+            secure: ENV_CONFIG.NODE_ENV === "production",
+            sameSite: "strict",
+            maxAge: ENV_CONFIG.COOKIE_EXPIRY * 24 * 60 * 60 * 1000, // uses your .env COOKIE_EXPIRY value
+        });
       res.status(201).json({
             message:"Account login",
             data:{
